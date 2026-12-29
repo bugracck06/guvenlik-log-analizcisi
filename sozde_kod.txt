@@ -1,0 +1,46 @@
+BAŞLA
+
+Sabit dosya adlarını tanımla: LOG_DOSYASI = "giris_log.txt", RAPOR_DOSYASI = "rapor.txt".
+
+FONKSİYON dosyadan_log_oku(dosya_adi):
+3.1. Boş bir kayitlar listesi oluştur.
+3.2. Dosyayı okuma modunda aç. (Dosya bulunamazsa hata mesajı ver ve boş liste döndür).
+3.3. Dosyadaki her bir satir için (for döngüsü):
+3.3.1. Satırı temizle ve boşluğa göre parçala (split).
+3.3.2. Eğer parça sayısı 5 ise (if): kayitlar listesine ekle.
+3.4. kayitlar listesini döndür.
+
+FONKSİYON esik_degeri_al():
+4.1. while döngüsü başlat (geçerli giriş yapılana kadar):
+4.1.1. Kullanıcıdan şüpheli IP eşik değerini iste.
+4.1.2. Sayısal değer değilse veya 1'den küçükse uyarı ver ve tekrar sor (if/else).
+4.1.3. Geçerliyse tam sayıya çevirip döndür.
+
+FONKSİYON loglari_analiz_et(kayitlar, esik):
+5.1. toplam = 0, basarili = 0, basarisiz = 0 sayaçlarını başlat.
+5.2. kullanicilar, kullanici_hatalari, ipler, ip_hatalari, supheli_ipler ve gece_girisleri listelerini oluştur.
+5.3. kayitlar içindeki her kayit için (for döngüsü):
+5.3.1. Tarih, saat, kullanıcı, IP ve durum bilgilerini ayır.
+5.3.2. toplam değerini 1 artır.
+5.3.3. Gece Girişi Kontrolü (Eklenti 1): Saat bilgisinin ilk iki hanesini (00 ile 05 arası veya tam 06:00) kontrol et. Eğer 00:00–06:00 aralığındaysa bu kaydı gece_girisleri listesine ekle.
+5.3.4. Eğer durum "BAŞARILI" ise basarili sayacını 1 artır.
+5.3.5. Değilse eğer (elif) durum "BAŞARISIZ" ise:
+* basarisiz sayacını 1 artır.
+* Kullanıcının ve IP'nin hata sayısını ilgili listelerde güncelle (listede varsa artır, yoksa 1 olarak ekle).
+5.4. Başarısız oranını hesapla: (basarisiz / toplam) * 100.
+5.5. ip_hatalari listesini dolaş (for); hata sayısı >= esik olan IP'leri supheli_ipler listesine ekle.
+5.6. Tüm analiz sonuçlarını döndür.
+
+FONKSİYON rapor_yazdir_ve_kaydet(sonuclar, dosya_adi):
+6.1. Toplam kayıt, başarılı/başarısız sayısı, başarısız oranı, şüpheli IP'ler ve gece girişlerini ekrana düzenli yazdır.
+6.2. RAPOR_DOSYASI'nı yazma modunda aç, aynı bilgileri dosyaya yaz ve kapat.
+
+ANA PROGRAM (main):
+7.1. kayitlar = dosyadan_log_oku(LOG_DOSYASI) çağır.
+7.2. while döngüsüyle ana menüyü göster:
+* 1 - Log Analizi Yap ve Rapor Oluştur
+* 2 - Sadece Gece Girişlerini (00:00-06:00) Listele
+* 3 - Çıkış
+7.3. Seçime göre if/elif/else ile ilgili fonksiyonu çağır; 3 girilirse döngüden çık.
+
+BİTİR
